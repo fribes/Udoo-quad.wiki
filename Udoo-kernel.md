@@ -6,6 +6,8 @@ The kernel sources are available for udoobuntu v1.1, therefore the chosen starti
 
 Here is a step by step guide to recompile and install a udoo kernel with additional drivers:
 
+# On dev host
+
 * Get the cross compiler
 
 `    curl http://download.udoo.org/files/crosscompiler/arm-fsl-linux-gnueabi.tar.gz | tar -xzv`
@@ -51,15 +53,17 @@ Here is a step by step guide to recompile and install a udoo kernel with additio
 
 `     scp tmp_mod/modules.tgz kernel/arch/arm/boot/uImage ubuntu@udoobuntu.local:`
 
-* On the target, backup old kernel
+# On the target:
+
+* Backup old kernel
 
 `    sudo mv /boot/uImage /boot/uImage.bak`
 
-* On the target, install new kernel
+* Install new kernel
 
 `    sudo mv uImage /boot/`
 
-* On the target, install new modules
+* Install new modules
 
 `    cd / && sudo tar xzpf /home/ubuntu/modules.tgz`
 
