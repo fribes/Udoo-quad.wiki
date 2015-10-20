@@ -1,9 +1,10 @@
 For ppp tests, I was in need for a kernel with cp210x driver and ppp driver.
 Udoobuntu v1.1 lacks the cp210x driver. Same for udoo debian wheezy v1.1 image.
-Udoobuntu v2.0beta2 lacks the ppp_generic driver.
+Udoobuntu v2.0beta2 has the cp210x driver but lacks the ppp_generic driver.
 
-Here is a step by step guide to recompile a udoo kernel with additional drivers:
+The kernel sources are available for udoobuntu v1.1, therefore the chosen starting point on the target is a running udoobuntu v1.1, on which we will install a new kernel and its modules. No need to change anything else in the file system or u-boot.
 
+Here is a step by step guide to recompile and install a udoo kernel with additional drivers:
 
 * Get the cross compiler
 
@@ -19,6 +20,7 @@ Here is a step by step guide to recompile a udoo kernel with additional drivers:
 `    sudo apt-get install build-essential ncurses-dev u-boot-tools git`
 
 * Get Udoo kernel sources
+
 `    git clone http://github.com/UDOOboard/Kernel_Unico kernel && cd kernel`
 
 * Set the default kernel configuration for UDOO 
