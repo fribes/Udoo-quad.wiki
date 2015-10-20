@@ -6,7 +6,7 @@ The kernel sources are available for udoobuntu v1.1, therefore the chosen starti
 
 Here is a step by step guide to recompile and install a udoo kernel with additional drivers:
 
-# On dev host
+### On development host
 
 * Get the cross compiler
 
@@ -53,7 +53,7 @@ Here is a step by step guide to recompile and install a udoo kernel with additio
 
 `     scp tmp_mod/modules.tgz kernel/arch/arm/boot/uImage ubuntu@udoobuntu.local:`
 
-# On the target:
+### On udoo target:
 
 * Backup old kernel
 
