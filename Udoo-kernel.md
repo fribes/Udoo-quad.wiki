@@ -18,9 +18,6 @@ Here is a step by step guide to recompile a udoo kernel with additional drivers:
 
 `    sudo apt-get install build-essential ncurses-dev u-boot-tools git`
 
-* Prepare a directory to install modules
-`    mkdir tmp_mod`
-
 * Get Udoo kernel sources
 `    git clone http://github.com/UDOOboard/Kernel_Unico kernel && cd kernel`
 
@@ -36,6 +33,34 @@ Here is a step by step guide to recompile a udoo kernel with additional drivers:
 
 `   make -j8 CROSS_COMPILE=../arm-fsl-linux-gnueabi/bin/arm-fsl-linux-gnueabi- ARCH=arm uImage modules`
 
+* Prepare a directory to install modules
+
+`    mkdir tmp_mod`
+
 * Install the modules in temporary dir
 
 `    make modules_install INSTALL_MOD_PATH=../tmp_mod CROSS_COMPILE=../arm-fsl-linux-gnueabi/bin/arm-fsl-linux-gnueabi- ARCH=arm`
+
+* Make a tarball
+
+`     cd ../tmp_mod && tar czpf modules.tgz lib/ && cd ..`
+
+* Transfer files to target
+
+`     scp tmp_mod/modules.tgz kernel/arch/arm/boot/uImage ubuntu@udoobuntu.local:`
+
+* On the target, backup old kernel
+
+`    sudo mv /boot/uImage /boot/uImage.bak`
+
+* On the target, install new kernel
+
+`    sudo mv uImage /boot/`
+
+* On the target, install new modules
+
+`    cd / && sudo tar xzpf /home/ubuntu/modules.tgz`
+
+* Reboot
+
+`     sudo reboot`
