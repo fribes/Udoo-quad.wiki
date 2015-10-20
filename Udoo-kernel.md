@@ -1,3 +1,41 @@
-Welcome to the Udoo-quad wiki!
+For ppp tests, I was in need for a kernel with cp210x driver and ppp driver.
+Udoobuntu v1.1 lacks the cp210x driver. Same for udoo debian wheezy v1.1 image.
+Udoobuntu v2.0beta2 lacks the ppp_generic driver.
+
+Here is a step by step guide to recompile a udoo kernel with additional drivers:
 
 
+* Get the cross compiler
+
+`    curl http://download.udoo.org/files/crosscompiler/arm-fsl-linux-gnueabi.tar.gz | tar -xzv`
+
+
+* Update your PATH to include cross compiler binaries
+
+`    export PATH=$PATH:/home/myuser/work/udoo/arm-fsl-linux-gnueabi/bin`
+
+* Add dev package that may be missing
+
+`    sudo apt-get install build-essential ncurses-dev u-boot-tools git`
+
+* Prepare a directory to install modules
+`    mkdir tmp_mod`
+
+* Get Udoo kernel sources
+`    git clone http://github.com/UDOOboard/Kernel_Unico kernel && cd kernel`
+
+* Set the default kernel configuration for UDOO 
+
+`    make ARCH=arm UDOO_defconfig`
+
+* Edit the config to suit your needs
+
+`   make ARCH=arm menuconfig`
+
+* Compile kernel and modules
+
+`   make -j8 CROSS_COMPILE=../arm-fsl-linux-gnueabi/bin/arm-fsl-linux-gnueabi- ARCH=arm uImage modules`
+
+* Install the modules in temporary dir
+
+`    make modules_install INSTALL_MOD_PATH=../tmp_mod CROSS_COMPILE=../arm-fsl-linux-gnueabi/bin/arm-fsl-linux-gnueabi- ARCH=arm`
