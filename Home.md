@@ -1,3 +1,3 @@
 Welcome !
 
-[Udoo-quad](Udoo-quad)
+[Udoo-Kerel](Udoo-Kernel)
