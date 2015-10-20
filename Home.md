@@ -1,1 +1,3 @@
-Welcome to the Udoo-quad wiki!
+Welcome !
+
+[Udoo-quad](Udoo-quad)
